@@ -5,7 +5,7 @@ Jekel, Sandhu and Shi ([arXiv:2408.02360](https://arxiv.org/abs/2408.02360)),
 with the experiments of our implementation paper.
 
 The model is H(σ) = Σᵢⱼ Aᵢⱼσᵢσⱼ over σ ∈ {±1}ⁿ, with independent N(0, 1/n)
-entries, maximised. Energies are H/n; the ground state is 1.0793 as n → ∞.
+entries, maximized. Energies are H/n; the ground state is 1.0793 as n → ∞.
 
 ## Install
 
