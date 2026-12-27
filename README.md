@@ -4,6 +4,14 @@ A working implementation of Potential Hessian Ascent (PHA), the algorithm of
 Jekel, Sandhu and Shi ([arXiv:2408.02360](https://arxiv.org/abs/2408.02360)),
 with the experiments of our implementation paper.
 
+**This is our best implementation, not the theory-only build.** The paper compares
+two separate programs, and only the first is here:
+
+| Program | What it is | In this repository |
+|---|---|---|
+| Our implementation | Developed with experiments steering each change. The subject of the paper | Yes |
+| Theory-only build | The published algorithm as written, coded by AI agents from the literature alone, without access to our code. A reference for comparison | No |
+
 The model is H(σ) = Σᵢⱼ Aᵢⱼσᵢσⱼ over σ ∈ {±1}ⁿ, with independent N(0, 1/n)
 entries, maximized. Energies are H/n; the ground state is 1.0793 as n → ∞.
 
@@ -53,6 +61,18 @@ The first run at each β solves the Parisi problem on the CPU, from seconds at
 | `experiments/` | The paper's experiments and the common scoring protocol |
 | `results/` | Recorded rows, one JSON object per line |
 
+## Arms
+
+The example above runs the best arm. The other two are settings of the same
+code, kept for comparison. The filter arm uses the published step inside our
+implementation; it is not the theory-only build.
+
+| Name in the paper | Key in `results/` | Step | `PurePHA` arguments |
+|---|---|---|---|
+| **Best arm** | `best` | Top eigenvector, better sign kept, renormalised barrier | `target_rank=1, select_sign=True, renormalize=True` |
+| Random-sign arm | `rank1` | Top eigenvector, random sign | `target_rank=1` |
+| Filter arm | `resolvent` | Published resolvent filter, step length rescaled (D6) | `use_resolvent=True, renormalize=True` |
+
 ## Departures from the published algorithm
 
 Labels are the paper's. "Published" is the setting closest to the paper.
@@ -97,8 +117,8 @@ times, with the same draws for every method on an instance. `energy` is the mean
 At these sizes one simulated anneal scores higher than all three PHA arms on
 every instance of the grid, and was faster in 388 of the 390 comparisons.
 
-The paper's comparison with a second implementation, written from the literature
-alone, is not reproduced by this repository.
+The paper's comparison with the theory-only build is not reproduced here, because
+that program is not part of this repository.
 
 ## AI use
 

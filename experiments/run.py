@@ -7,7 +7,9 @@ Suites are listed in `experiments/suites.py`. A spec already in the output file
 is skipped, so an interrupted run can be started again. Rows are scored by the
 common protocol (`experiments/common.py`).
 
-  grid:BETA:N:I:ARM         the SK grid. ARM: resolvent, rank1, best, anneal, spectral
+  grid:BETA:N:I:ARM         the SK grid. ARM: best (our best arm), rank1 (random-sign
+                            arm), resolvent (filter arm: the published step in our
+                            code, not the paper's theory-only build), anneal, spectral
   scale:N:I                 scaling in n (beta 20, K 200, scaled gamma, best arm)
   walk:BETA:N:I:ARM:G:K     one walk with a chosen floor G (fixed, scaled) and K steps
   base:SERIES:BETA:N:I      PHA beside annealing at 200 / 2,000 / 20,000 sweeps,
