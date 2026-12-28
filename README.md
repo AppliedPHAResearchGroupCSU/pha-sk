@@ -127,5 +127,7 @@ We used Claude Opus 5.6 to adapt this public repository from our body of work.
 ## License
 
 MIT + No Capture License (MITNC-1.1)
+<br><\br>
 SPDX-License-Identifier: LicenseRef-MITNC-1.1
+<br><\br>
 MITNC. See `LICENSE`.
